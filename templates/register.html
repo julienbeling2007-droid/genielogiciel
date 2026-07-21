@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Inscription - Wirewise Tech{% endblock %}
+
+{% block content %}
+
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <h3><i class="bi bi-diagram-3-fill me-2" style="color: var(--accent);"></i>Wirewise<span>Tech</span></h3>
+            <p>Creer un compte client</p>
+        </div>
+
+        <form action="{{ url_for('register') }}" method="POST">
+            <div class="mb-3">
+                <label class="form-label-custom">Nom d'utilisateur</label>
+                <div class="position-relative">
+                    <i class="bi bi-person position-absolute" style="left: 1rem; top: 50%; transform: translateY(-50%); color: #4b5563;"></i>
+                    <input type="text" name="username" class="auth-input" style="padding-left: 2.8rem;" placeholder="Choisissez un identifiant" required autofocus>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label-custom">Adresse Email</label>
+                <div class="position-relative">
+                    <i class="bi bi-envelope position-absolute" style="left: 1rem; top: 50%; transform: translateY(-50%); color: #4b5563;"></i>
+                    <input type="email" name="email" class="auth-input" style="padding-left: 2.8rem;" placeholder="votre@email.fr" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label-custom">Mot de passe</label>
+                <div class="position-relative">
+                    <i class="bi bi-lock position-absolute" style="left: 1rem; top: 50%; transform: translateY(-50%); color: #4b5563;"></i>
+                    <input type="password" name="password" class="auth-input" style="padding-left: 2.8rem;" placeholder="Minimum 8 caracteres" required minlength="8">
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label-custom">Confirmer le mot de passe</label>
+                <div class="position-relative">
+                    <i class="bi bi-lock-fill position-absolute" style="left: 1rem; top: 50%; transform: translateY(-50%); color: #4b5563;"></i>
+                    <input type="password" name="confirm_password" class="auth-input" style="padding-left: 2.8rem;" placeholder="Retapez votre mot de passe" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-auth">
+                <i class="bi bi-person-plus me-2"></i>Creer mon compte
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p style="color: var(--text-secondary); font-size: 0.85rem;">
+                Deja un compte ? <a href="{{ url_for('login') }}">Se connecter</a>
+            </p>
+            <hr style="border-color: var(--border-subtle); margin: 1.5rem 0;">
+            <p style="color: var(--text-secondary); font-size: 0.8rem;">
+                <i class="bi bi-shield-check me-1" style="color: var(--success);"></i>
+                Vos donnees sont chiffrees et securisees
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

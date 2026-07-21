@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Wirewise Tech{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --bg-card: #111827;
+            --bg-card-hover: #1a2332;
+            --border-subtle: #1f2937;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-glow: rgba(59, 130, 246, 0.3);
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .navbar-custom {
+            background: rgba(10, 14, 23, 0.95) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.8rem 0;
+            transition: all 0.3s ease;
+        }
+        .navbar-custom .navbar-brand {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--text-primary) !important;
+            letter-spacing: -0.5px;
+        }
+        .navbar-custom .navbar-brand span { color: var(--accent); }
+        .navbar-custom .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem !important;
+            margin: 0 0.2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .navbar-custom .nav-link:hover {
+            color: var(--text-primary) !important;
+            background: rgba(59, 130, 246, 0.1);
+        }
+        .btn-client {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: white !important;
+            border: none;
+            padding: 0.5rem 1.5rem !important;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+        .btn-client:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+            color: white !important;
+        }
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+                var(--bg-dark);
+            position: relative;
+            padding-top: 80px;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            margin-bottom: 1.5rem;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1.5px;
+        }
+        .hero-title .highlight {
+            background: linear-gradient(135deg, var(--accent), #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+        .btn-hero {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px var(--accent-glow);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px var(--accent-glow);
+            color: white;
+        }
+        .hero-stats {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .stat-item h3 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+        .stat-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+        .section-padding { padding: 6rem 0; }
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            height: 100%;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .service-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: var(--accent);
+            transition: all 0.3s ease;
+        }
+        .service-card:hover .service-icon {
+            background: rgba(59, 130, 246, 0.2);
+            transform: scale(1.1);
+        }
+        .service-card h4 {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+        .about-section {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, #0d111a 50%, var(--bg-dark) 100%);
+        }
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .about-card:hover { border-color: rgba(59, 130, 246, 0.3); }
+        .about-card i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .contact-section {
+            background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+        }
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+        .form-control-custom {
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 0.9rem 1.2rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .form-control-custom:focus {
+            background: rgba(17, 24, 39, 1);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+            color: var(--text-primary);
+            outline: none;
+        }
+        .form-control-custom::placeholder { color: #4b5563; }
+        .form-label-custom {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+            color: white;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .contact-info-item i {
+            width: 48px;
+            height: 48px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .contact-info-item h6 {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        .contact-info-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .footer-custom {
+            background: #070a10;
+            border-top: 1px solid var(--border-subtle);
+            padding: 4rem 0 2rem;
+        }
+        .footer-brand {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .footer-brand span { color: var(--accent); }
+        .footer-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+        .footer-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-primary);
+        }
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .footer-link:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+               /* ===== AUTH PAGES (Login & Register) ===== */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(59, 130, 246, 0.06) 0%, transparent 50%),
+                var(--bg-dark);
+            padding: 2rem;
+        }
+        .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+        }
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .auth-logo h3 {
+            font-weight: 800;
+            font-size: 1.6rem;
+        }
+        .auth-logo h3 span { color: var(--accent); }
+        .auth-logo p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        .auth-input {
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 0.9rem 1.2rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .auth-input:focus {
+            background: rgba(17, 24, 39, 1);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+            color: var(--text-primary);
+            outline: none;
+        }
+        .auth-input::placeholder { color: #4b5563; }
+        .btn-auth {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        .btn-auth:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+            color: white;
+        }
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        .auth-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .auth-footer a:hover { text-decoration: underline; }
+        
+       
+                /* ===== FLASH MESSAGES ===== */
+        .flash-messages {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 9999;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .flash-alert {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 0.8rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            animation: slideIn 0.5s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .flash-alert.success { 
+            border-left: 4px solid var(--success); 
+            border-top: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .flash-alert.danger { 
+            border-left: 4px solid var(--danger); 
+            border-top: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        .flash-alert.warning { 
+            border-left: 4px solid var(--warning); 
+            border-top: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        .flash-alert.info { 
+            border-left: 4px solid var(--accent); 
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(120%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(120%); }
+        }
+    
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #374151; }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .hero-stats { margin-top: 2rem; }
+            .contact-form { padding: 1.5rem; }
+            .login-card { padding: 2rem; }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+        {% for category, message in messages %}
+            {% if category == 'success' %}
+            <div class="flash-alert success">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-check-circle-fill me-2" style="color: var(--success); font-size: 1.2rem;"></i>
+                    <div>
+                        <strong style="color: var(--text-primary);">Succes !</strong><br>
+                        <span style="color: var(--text-secondary); font-size: 0.9rem;">{{ message }}</span>
+                    </div>
+                </div>
+            </div>
+            {% elif category == 'danger' %}
+            <div class="flash-alert danger">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-x-circle-fill me-2" style="color: var(--danger); font-size: 1.2rem;"></i>
+                    <div>
+                        <strong style="color: var(--text-primary);">Erreur</strong><br>
+                        <span style="color: var(--text-secondary); font-size: 0.9rem;">{{ message }}</span>
+                    </div>
+                </div>
+            </div>
+            {% elif category == 'warning' %}
+            <div class="flash-alert warning">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-exclamation-triangle-fill me-2" style="color: var(--warning); font-size: 1.2rem;"></i>
+                    <div>
+                        <strong style="color: var(--text-primary);">Attention</strong><br>
+                        <span style="color: var(--text-secondary); font-size: 0.9rem;">{{ message }}</span>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="flash-alert info">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-info-circle-fill me-2" style="color: var(--accent); font-size: 1.2rem;"></i>
+                    <div>
+                        <strong style="color: var(--text-primary);">Info</strong><br>
+                        <span style="color: var(--text-secondary); font-size: 0.9rem;">{{ message }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="bi bi-diagram-3-fill me-2" style="color: var(--accent);"></i>Wirewise<span>Tech</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border-color: var(--border-subtle);">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}#about">A propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}#contact">Contact</a>
+                    </li>
+                    {% if session.get('username') %}
+                    <li class="nav-item ms-lg-3">
+                        <span class="nav-link" style="color: var(--accent) !important;">
+                            <i class="bi bi-person-circle me-1"></i>{{ session.username }}
+                        </span>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="nav-link btn-client" href="{{ url_for('logout') }}">
+                            <i class="bi bi-box-arrow-right me-1"></i>Deconnexion
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item ms-lg-2">
+                        <a class="nav-link" href="{{ url_for('register') }}" style="color: var(--text-secondary) !important;">
+                            S'inscrire
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="nav-link btn-client" href="{{ url_for('login') }}">
+                            <i class="bi bi-shield-lock me-1"></i>Espace Client
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <span class="footer-brand"><i class="bi bi-diagram-3-fill me-2" style="color: var(--accent);"></i>Wirewise<span>Tech</span></span>
+                    <p class="footer-desc">
+                        Votre partenaire de confiance pour tous vos besoins en infrastructure informatique,
+                        cybersécurité et transformation digitale. Ensemble, construisons l'avenir.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="footer-title">Services</h5>
+                    <a href="#services" class="footer-link">IT Gere</a>
+                    <a href="#services" class="footer-link">Cybersecurite</a>
+                    <a href="#services" class="footer-link">Cloud</a>
+                    <a href="#services" class="footer-link">Conseil IT</a>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="footer-title">Entreprise</h5>
+                    <a href="#about" class="footer-link">A propos</a>
+                    <a href="#" class="footer-link">Carrieres</a>
+                    <a href="#" class="footer-link">Partenaires</a>
+                    <a href="#contact" class="footer-link">Contact</a>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="footer-title">Legal</h5>
+                    <a href="#" class="footer-link">Mentions legales</a>
+                    <a href="#" class="footer-link">Politique de confidentialite</a>
+                    <a href="#" class="footer-link">CGU</a>
+                    <a href="#" class="footer-link">Cookies</a>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="footer-title">Contact</h5>
+                    <a href="mailto:contact@wirewise.tech" class="footer-link">contact@wirewise.tech</a>
+                    <a href="tel:+33123456789" class="footer-link">+237 674 30 42 32</a>
+                    <a href="#" class="footer-link">15 rue de la Tech</a>
+                    <a href="#" class="footer-link">Melen Yaounde, Cameroun</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p> Wirewise Tech. Tous droits reserves. | Concu avec <i class="bi bi-heart-fill" style="color: var(--danger); font-size: 0.8rem;"></i> a Melen</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+     setTimeout(() => {
+            document.querySelectorAll('.flash-alert').forEach(alert => {
+          <script>
+        // Auto-hide flash messages after 6 seconds
+        setTimeout(() => {
+            document.querySelectorAll('.flash-alert').forEach(alert => {
+                alert.style.animation = 'fadeOut 0.6s ease forwards';
+                setTimeout(() => alert.remove(), 600);
+            });
+        }, 6000);
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 14, 23, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(10, 14, 23, 0.95)';
+            }
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
